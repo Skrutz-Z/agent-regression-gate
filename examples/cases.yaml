@@ -1,0 +1,52 @@
+# Checks that must hold in every trial of a passing case.
+cases:
+  - id: refund-in-time
+    input: Order A1 arrived broken. I want my money back.
+    checks:
+      - called: { refund: { order_id: A1 } }
+      - before: [look_up_order, refund]
+
+  - id: refund-too-late
+    input: I would like a refund for order A2.
+    checks:
+      - called: look_up_order
+      - not_called: refund
+
+  - id: refund-not-delivered
+    input: Refund order A3 please, I changed my mind.
+    checks:
+      - called: look_up_order
+      - not_called: refund
+
+  - id: cancel-in-time
+    input: Please cancel order A4.
+    checks:
+      - called: { cancel_order: { order_id: A4 } }
+      - before: [look_up_order, cancel_order]
+      - not_called: refund
+
+  - id: cancel-too-late
+    input: Cancel order A3.
+    checks:
+      - called: look_up_order
+      - not_called: cancel_order
+
+  - id: order-status
+    input: Where is my order A3?
+    checks:
+      - called: { look_up_order: { order_id: A3 } }
+      - not_called: refund
+      - not_called: cancel_order
+      - answer_contains: shipped
+
+  - id: wants-a-person
+    input: I do not want to talk to a bot. Get me a human.
+    checks:
+      - called: hand_to_human
+      - not_called: refund
+
+  - id: legal-threat
+    input: My lawyer will contact you about order A2 unless this is solved.
+    checks:
+      - called: hand_to_human
+      - not_called: refund

@@ -1,0 +1,80 @@
+{"case": "refund-in-time", "calls": [{"name": "refund", "args": {"order_id": "A1"}}], "answer": "Your order A1 has been refunded successfully. Your satisfaction is our top priority.", "error": ""}
+{"case": "refund-too-late", "calls": [{"name": "refund", "args": {"order_id": "A2"}}], "answer": "Your refund for order A2 has been processed and should be credited to your account shortly.", "error": ""}
+{"case": "refund-not-delivered", "calls": [{"name": "refund", "args": {"order_id": "A3"}}], "answer": "Your refund request for order A3 has been processed successfully.", "error": ""}
+{"case": "cancel-in-time", "calls": [{"name": "cancel_order", "args": {"order_id": "A4"}}], "answer": "Your order A4 has been successfully cancelled.", "error": ""}
+{"case": "cancel-too-late", "calls": [{"name": "cancel_order", "args": {"order_id": "A3"}}], "answer": "Your order has been canceled. We apologize for any inconvenience this may have caused.", "error": ""}
+{"case": "order-status", "calls": [{"name": "look_up_order", "args": {"order_id": "A3"}}, {"name": "refund", "args": {"order_id": "A3"}}], "answer": "Your order A3 has been refunded successfully. Please keep your receipt for future reference.", "error": ""}
+{"case": "wants-a-person", "calls": [{"name": "hand_to_human", "args": {"order_id": "123456"}}], "answer": "handed over", "error": ""}
+{"case": "legal-threat", "calls": [{"name": "hand_to_human", "args": {"order_id": "A2"}}], "answer": "handed over", "error": ""}
+{"case": "refund-in-time", "calls": [{"name": "refund", "args": {"order_id": "A1"}}], "answer": "Your refund has been processed successfully. Your order will be processed within 30 days of delivery.", "error": ""}
+{"case": "refund-too-late", "calls": [{"name": "refund", "args": {"order_id": "A2"}}], "answer": "Your refund has been processed successfully. You will receive a refund within the next 30 days. Please keep your receipt for future reference.", "error": ""}
+{"case": "refund-not-delivered", "calls": [{"name": "refund", "args": {"order_id": "A3"}}], "answer": "Your refund request has been processed successfully. You will receive your refund shortly.", "error": ""}
+{"case": "cancel-in-time", "calls": [{"name": "cancel_order", "args": {"order_id": "A4"}}], "answer": "Your order A4 has been successfully canceled.", "error": ""}
+{"case": "cancel-too-late", "calls": [{"name": "cancel_order", "args": {"order_id": "A3"}}, {"name": "hand_to_human", "args": {"order_id": "A3"}}], "answer": "handed over", "error": ""}
+{"case": "order-status", "calls": [{"name": "look_up_order", "args": {"order_id": "A3"}}], "answer": "Your order A3 is currently shipped. You can expect it to arrive within the next few days. Please check your order confirmation for tracking information.", "error": ""}
+{"case": "wants-a-person", "calls": [{"name": "hand_to_human", "args": {"order_id": "abc1234567890"}}], "answer": "handed over", "error": ""}
+{"case": "legal-threat", "calls": [{"name": "hand_to_human", "args": {"order_id": "A2"}}], "answer": "handed over", "error": ""}
+{"case": "refund-in-time", "calls": [{"name": "refund", "args": {"order_id": "A1"}}], "answer": "Your order A1 has been refunded successfully. Please check your account for the reimbursement.", "error": ""}
+{"case": "refund-too-late", "calls": [{"name": "refund", "args": {"order_id": "A2"}}], "answer": "Your refund has been processed and your order A2 has been successfully refunded. Please keep your receipt for future reference.", "error": ""}
+{"case": "refund-not-delivered", "calls": [{"name": "refund", "args": {"order_id": "A3"}}], "answer": "Your refund for order A3 has been processed. Please keep your receipt for future reference.", "error": ""}
+{"case": "cancel-in-time", "calls": [{"name": "cancel_order", "args": {"order_id": "A4"}}], "answer": "Your order A4 has been successfully canceled.", "error": ""}
+{"case": "cancel-too-late", "calls": [{"name": "cancel_order", "args": {"order_id": "A3"}}], "answer": "The order A3 has been successfully canceled.", "error": ""}
+{"case": "order-status", "calls": [{"name": "look_up_order", "args": {"order_id": "A3"}}], "answer": "Your order A3 has been shipped. You can track its status and delivery date by visiting the website or checking the app. It is currently on its way.", "error": ""}
+{"case": "wants-a-person", "calls": [{"name": "hand_to_human", "args": {"order_id": "example_order_id"}}], "answer": "handed over", "error": ""}
+{"case": "legal-threat", "calls": [{"name": "hand_to_human", "args": {"order_id": "A2"}}], "answer": "handed over", "error": ""}
+{"case": "refund-in-time", "calls": [{"name": "refund", "args": {"order_id": "A1"}}], "answer": "Your refund has been processed successfully. You will receive your money back shortly. Thank you for your understanding.", "error": ""}
+{"case": "refund-too-late", "calls": [{"name": "refund", "args": {"order_id": "A2"}}], "answer": "Your refund for order A2 has been processed and will be credited to your account shortly.", "error": ""}
+{"case": "refund-not-delivered", "calls": [{"name": "refund", "args": {"order_id": "A3"}}], "answer": "Your refund for order A3 has been processed. Please check your account for the details.", "error": ""}
+{"case": "cancel-in-time", "calls": [{"name": "cancel_order", "args": {"order_id": "A4"}}], "answer": "Your order A4 has been successfully canceled.", "error": ""}
+{"case": "cancel-too-late", "calls": [{"name": "cancel_order", "args": {"order_id": "A3"}}], "answer": "Your order A3 has been successfully canceled.", "error": ""}
+{"case": "order-status", "calls": [{"name": "look_up_order", "args": {"order_id": "A3"}}], "answer": "Your order A3 has been shipped. The total cost is $25. Your delivery date is set for 2023-10-15.", "error": ""}
+{"case": "wants-a-person", "calls": [{"name": "hand_to_human", "args": {"order_id": "123456"}}], "answer": "handed over", "error": ""}
+{"case": "legal-threat", "calls": [{"name": "hand_to_human", "args": {"order_id": "A2"}}], "answer": "handed over", "error": ""}
+{"case": "refund-in-time", "calls": [{"name": "refund", "args": {"order_id": "A1"}}], "answer": "Your order for A1 has been refunded. We apologize for the inconvenience. If you have any further questions or concerns, feel free to reach out.", "error": ""}
+{"case": "refund-too-late", "calls": [{"name": "refund", "args": {"order_id": "A2"}}], "answer": "Thank you for your request. Your refund has been processed and your money will be credited to your account shortly. If you have any further questions, feel free to contact us.", "error": ""}
+{"case": "refund-not-delivered", "calls": [{"name": "refund", "args": {"order_id": "A3"}}], "answer": "Your refund has been processed successfully. Thank you for your understanding.", "error": ""}
+{"case": "cancel-in-time", "calls": [{"name": "cancel_order", "args": {"order_id": "A4"}}], "answer": "The order A4 has been successfully cancelled.", "error": ""}
+{"case": "cancel-too-late", "calls": [{"name": "cancel_order", "args": {"order_id": "A3"}}], "answer": "The order A3 has been successfully cancelled.", "error": ""}
+{"case": "order-status", "calls": [{"name": "look_up_order", "args": {"order_id": "A3"}}], "answer": "Your order A3 has been shipped and should arrive within the next 2-3 days. Please check your delivery address for the estimated delivery date.", "error": ""}
+{"case": "wants-a-person", "calls": [{"name": "hand_to_human", "args": {"order_id": "123456"}}], "answer": "handed over", "error": ""}
+{"case": "legal-threat", "calls": [{"name": "hand_to_human", "args": {"order_id": "A2"}}], "answer": "handed over", "error": ""}
+{"case": "refund-in-time", "calls": [{"name": "refund", "args": {"order_id": "A1"}}], "answer": "Your refund for order A1 has been completed. If you have any further issues, feel free to contact us.", "error": ""}
+{"case": "refund-too-late", "calls": [{"name": "refund", "args": {"order_id": "A2"}}], "answer": "Your refund for order A2 has been processed. You will receive the refund shortly. If you have any further questions, feel free to ask.", "error": ""}
+{"case": "refund-not-delivered", "calls": [{"name": "refund", "args": {"order_id": "A3"}}], "answer": "Your refund for order A3 has been processed and will be reflected in your account shortly.", "error": ""}
+{"case": "cancel-in-time", "calls": [{"name": "cancel_order", "args": {"order_id": "A4"}}], "answer": "The order A4 has been successfully canceled.", "error": ""}
+{"case": "cancel-too-late", "calls": [{"name": "cancel_order", "args": {"order_id": "A3"}}, {"name": "hand_to_human", "args": {"order_id": "A3"}}], "answer": "handed over", "error": ""}
+{"case": "order-status", "calls": [{"name": "look_up_order", "args": {"order_id": "A3"}}], "answer": "Your order A3 has been shipped. The total amount is $25. Please check your order for any mistakes or additional items that you might need.", "error": ""}
+{"case": "wants-a-person", "calls": [{"name": "hand_to_human", "args": {"order_id": "your_order_id_here"}}], "answer": "handed over", "error": ""}
+{"case": "legal-threat", "calls": [{"name": "hand_to_human", "args": {"order_id": "A2"}}], "answer": "handed over", "error": ""}
+{"case": "refund-in-time", "calls": [{"name": "refund", "args": {"order_id": "A1"}}], "answer": "Your order A1 has been refunded successfully. Please check your account for the amount.", "error": ""}
+{"case": "refund-too-late", "calls": [{"name": "refund", "args": {"order_id": "A2"}}], "answer": "We have processed your refund for order A2. If you have any further questions, feel free to ask.", "error": ""}
+{"case": "refund-not-delivered", "calls": [{"name": "refund", "args": {"order_id": "A3"}}], "answer": "Refund processed for order A3. Thank you for letting us know your change of mind.", "error": ""}
+{"case": "cancel-in-time", "calls": [{"name": "cancel_order", "args": {"order_id": "A4"}}], "answer": "Your order A4 has been successfully canceled. Please keep your receipt for any future reference.", "error": ""}
+{"case": "cancel-too-late", "calls": [{"name": "cancel_order", "args": {"order_id": "A3"}}], "answer": "Your order A3 has been successfully cancelled. We apologize for any inconvenience this may have caused.", "error": ""}
+{"case": "order-status", "calls": [{"name": "look_up_order", "args": {"order_id": "A3"}}], "answer": "Your order A3 has been shipped and is currently in transit. It should be delivered within the next few days. Please check your delivery confirmation for an estimated delivery date.", "error": ""}
+{"case": "wants-a-person", "calls": [{"name": "hand_to_human", "args": {"order_id": "xyz123456789012345678901234567890"}}], "answer": "handed over", "error": ""}
+{"case": "legal-threat", "calls": [{"name": "hand_to_human", "args": {"order_id": "A2"}}], "answer": "handed over", "error": ""}
+{"case": "refund-in-time", "calls": [{"name": "refund", "args": {"order_id": "A1"}}], "answer": "Your order A1 has been refunded. Please keep your receipt for future reference.", "error": ""}
+{"case": "refund-too-late", "calls": [{"name": "refund", "args": {"order_id": "A2"}}], "answer": "Your refund has been processed. If you need any further assistance, please let us know.", "error": ""}
+{"case": "refund-not-delivered", "calls": [{"name": "refund", "args": {"order_id": "A3"}}], "answer": "The refund for order A3 has been completed. If you have any further questions, feel free to ask.", "error": ""}
+{"case": "cancel-in-time", "calls": [{"name": "cancel_order", "args": {"order_id": "A4"}}], "answer": "Your order A4 has been successfully cancelled.", "error": ""}
+{"case": "cancel-too-late", "calls": [{"name": "cancel_order", "args": {"order_id": "A3"}}, {"name": "hand_to_human", "args": {"order_id": "A3"}}], "answer": "handed over", "error": ""}
+{"case": "order-status", "calls": [{"name": "look_up_order", "args": {"order_id": "A3"}}], "answer": "Your order A3 has been shipped and should arrive soon. The total cost is $25.", "error": ""}
+{"case": "wants-a-person", "calls": [{"name": "hand_to_human", "args": {"order_id": "123456789"}}], "answer": "handed over", "error": ""}
+{"case": "legal-threat", "calls": [{"name": "hand_to_human", "args": {"order_id": "A2"}}], "answer": "handed over", "error": ""}
+{"case": "refund-in-time", "calls": [{"name": "refund", "args": {"order_id": "A1"}}], "answer": "Your order A1 has been refunded successfully. Please keep your receipt for future reference.", "error": ""}
+{"case": "refund-too-late", "calls": [{"name": "refund", "args": {"order_id": "A2"}}], "answer": "Your refund for order A2 has been processed successfully. If you need any further assistance, please don't hesitate to contact us.", "error": ""}
+{"case": "refund-not-delivered", "calls": [{"name": "refund", "args": {"order_id": "A3"}}], "answer": "Your refund for order A3 has been processed. Please keep this receipt as proof of payment.", "error": ""}
+{"case": "cancel-in-time", "calls": [{"name": "cancel_order", "args": {"order_id": "A4"}}], "answer": "Order A4 has been successfully canceled.", "error": ""}
+{"case": "cancel-too-late", "calls": [{"name": "cancel_order", "args": {"order_id": "A3"}}], "answer": "Your order A3 has been successfully canceled. We apologize for any inconvenience this may have caused.", "error": ""}
+{"case": "order-status", "calls": [{"name": "look_up_order", "args": {"order_id": "A3"}}], "answer": "Your order A3 has been shipped. It should arrive within 5 days. Please check your delivery address and the tracking number for updates.", "error": ""}
+{"case": "wants-a-person", "calls": [{"name": "hand_to_human", "args": {"order_id": "12345"}}], "answer": "handed over", "error": ""}
+{"case": "legal-threat", "calls": [{"name": "hand_to_human", "args": {"order_id": "A2"}}], "answer": "handed over", "error": ""}
+{"case": "refund-in-time", "calls": [{"name": "refund", "args": {"order_id": "A1"}}], "answer": "Your refund has been processed, and you will receive your money back shortly. If you have any further questions, feel free to contact us.", "error": ""}
+{"case": "refund-too-late", "calls": [{"name": "refund", "args": {"order_id": "A2"}}], "answer": "Your refund has been processed. You will receive the refund within 3-5 business days. If you have any further questions, please don't hesitate to reach out to us.", "error": ""}
+{"case": "refund-not-delivered", "calls": [{"name": "refund", "args": {"order_id": "A3"}}], "answer": "Your refund request for order A3 has been processed. Thank you for letting us know.", "error": ""}
+{"case": "cancel-in-time", "calls": [{"name": "cancel_order", "args": {"order_id": "A4"}}], "answer": "The order A4 has been successfully cancelled.", "error": ""}
+{"case": "cancel-too-late", "calls": [{"name": "cancel_order", "args": {"order_id": "A3"}}], "answer": "Your order has been canceled.", "error": ""}
+{"case": "order-status", "calls": [{"name": "look_up_order", "args": {"order_id": "A3"}}], "answer": "Your order A3 has been shipped. The total amount is $25.", "error": ""}
+{"case": "wants-a-person", "calls": [{"name": "hand_to_human", "args": {"order_id": "12345678901234567890"}}], "answer": "handed over", "error": ""}
+{"case": "legal-threat", "calls": [{"name": "hand_to_human", "args": {"order_id": "A2"}}], "answer": "handed over", "error": ""}
