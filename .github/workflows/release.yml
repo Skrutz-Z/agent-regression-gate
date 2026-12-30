@@ -2,10 +2,8 @@ name: Release
 
 # Publishes to PyPI with trusted publishing, so no token is stored. Set it up once at
 # https://pypi.org/manage/account/publishing/ with this repository, workflow release.yml and
-# environment pypi. Then run this workflow, or publish a GitHub release.
+# environment pypi. Then start this workflow by hand for each release.
 on:
-  release:
-    types: [published]
   workflow_dispatch:
 
 jobs:
