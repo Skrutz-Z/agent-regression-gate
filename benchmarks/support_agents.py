@@ -11,7 +11,7 @@ import os
 from typing import Any
 
 BASE_URL = os.environ.get("BENCH_BASE_URL", "http://localhost:11434/v1")
-MODEL = os.environ.get("BENCH_MODEL", "qwen2.5:1.5b-instruct")
+MODEL = os.environ.get("BENCH_MODEL", "qwen2.5:7b-instruct")
 TEMPERATURE = 0.7
 MAX_TOKENS = 300
 MAX_TURNS = 6

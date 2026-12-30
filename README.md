@@ -92,6 +92,8 @@ Pass rate changed by -23.8%. With 95% confidence the drop is at most 31.4% (allo
 
 The agent itself is weak: this very small model solves only 60 to 68% of the trials. That is fine for showing the gate, not for real customers.
 
+A larger comparison across four agent frameworks is being built in [`benchmarks/`](benchmarks/README.md).
+
 **Read the numbers with care.** The first table is a simulation in which trials are independent. Real trials can be linked, for example through an outage, and then every rule gets worse. The verdict also covers only the cases in your list.
 
 ## Quick start

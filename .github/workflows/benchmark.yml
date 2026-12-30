@@ -8,7 +8,7 @@ on:
         default: "10"
       model:
         description: Ollama model
-        default: qwen2.5:1.5b-instruct
+        default: qwen2.5:7b-instruct
       from-run:
         description: Only rebuild the report, from the traces of this earlier run id
         default: ""
