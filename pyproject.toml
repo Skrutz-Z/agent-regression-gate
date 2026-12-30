@@ -4,12 +4,18 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "agent-regression-gate"
-version = "0.1.0"
+version = "0.2.0"
 description = "CI gate that tells real agent regressions from noise."
 readme = "README.md"
 license = { text = "MIT" }
 authors = [{ name = "Shubh (Skrutz-Z)" }]
 requires-python = ">=3.11"
+keywords = ["ai-agents", "evals", "llm", "regression-testing", "ci", "github-actions"]
+classifiers = [
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Topic :: Software Development :: Testing",
+]
 dependencies = [
     "numpy>=1.26",
     "pyyaml>=6.0",
@@ -18,7 +24,12 @@ dependencies = [
 [project.optional-dependencies]
 dev = ["pytest>=7", "ruff>=0.4"]
 
+[project.urls]
+Repository = "https://github.com/Skrutz-Z/agent-regression-gate"
+Changelog = "https://github.com/Skrutz-Z/agent-regression-gate/blob/main/CHANGELOG.md"
+
 [project.scripts]
+agent-regression-gate = "regression_gate.cli:main"
 regression-gate = "regression_gate.cli:main"
 
 [tool.setuptools.packages.find]
@@ -26,6 +37,7 @@ where = ["src"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+pythonpath = ["."]
 
 [tool.ruff]
 line-length = 100

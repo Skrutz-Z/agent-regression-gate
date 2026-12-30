@@ -1,6 +1,7 @@
 import itertools
 import json
 from math import comb
+from pathlib import Path
 
 import pytest
 
@@ -248,3 +249,20 @@ def test_otel_without_a_case_is_refused(tmp_path):
     path.write_text(json.dumps({"resourceSpans": [{"scopeSpans": [{"spans": [span("t", 1)]}]}]}))
     with pytest.raises(InputError, match="eval.case"):
         read_otlp(path)
+
+
+def test_benchmark_false_alarm_rate():
+    from benchmarks.report import false_alarm
+
+    assert false_alarm([1.0, 1.0, 0.0]) == 0
+    assert false_alarm([0.5]) == pytest.approx(0.25)
+
+
+def test_scripted_agent_solves_every_case():
+    root = Path(__file__).parent.parent
+    cases = root / "examples" / "cases.yaml"
+    from examples.scripted_agent import agent
+    from regression_gate.cases import Trace, failures, load_cases
+
+    for case in load_cases(cases).values():
+        assert failures(case, Trace(case.id, **agent(case.input))) == []

@@ -1,0 +1,68 @@
+name: Agent Regression Gate
+description: Tell real AI agent regressions from noise and comment the verdict on the pull request.
+author: Skrutz-Z
+branding:
+  icon: git-pull-request
+  color: purple
+
+inputs:
+  cases:
+    description: YAML file with the cases and checks
+    required: true
+  baseline:
+    description: Traces of the version you compare with (JSONL)
+    required: true
+  candidate:
+    description: Traces of the new version (JSONL). Leave empty to run `agent` instead
+  agent:
+    description: The agent to run, as module:function. Not needed when `candidate` is set
+  trials:
+    description: Trials per case when `agent` is run
+    default: "10"
+  margin:
+    description: Largest drop in pass rate you accept
+    default: "0.05"
+  alpha:
+    description: Accepted rate of false alarms
+    default: "0.05"
+  fail-on-inconclusive:
+    description: Also fail the job when there is too little data to decide
+    default: "false"
+  comment:
+    description: Comment on the pull request. Needs the permission pull-requests write
+    default: "true"
+  token:
+    description: Token used for the comment
+    default: ${{ github.token }}
+
+outputs:
+  decision:
+    description: pass, regression or inconclusive
+    value: ${{ steps.gate.outputs.decision }}
+  candidate:
+    description: Path of the candidate traces, for example to upload them or keep them as a baseline
+    value: ${{ steps.gate.outputs.candidate }}
+
+runs:
+  using: composite
+  steps:
+    - name: Install
+      shell: bash
+      run: python -m pip install --quiet --disable-pip-version-check "$GITHUB_ACTION_PATH"
+    - name: Run the gate
+      id: gate
+      shell: bash
+      env:
+        # Inputs are passed as variables and never pasted into the script.
+        CASES: ${{ inputs.cases }}
+        BASELINE: ${{ inputs.baseline }}
+        CANDIDATE: ${{ inputs.candidate }}
+        AGENT: ${{ inputs.agent }}
+        TRIALS: ${{ inputs.trials }}
+        MARGIN: ${{ inputs.margin }}
+        ALPHA: ${{ inputs.alpha }}
+        FAIL_ON_INCONCLUSIVE: ${{ inputs.fail-on-inconclusive }}
+        COMMENT: ${{ inputs.comment }}
+        GH_TOKEN: ${{ inputs.token }}
+        PR_NUMBER: ${{ github.event.pull_request.number }}
+      run: bash "$GITHUB_ACTION_PATH/scripts/action.sh"

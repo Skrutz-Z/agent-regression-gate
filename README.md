@@ -14,6 +14,37 @@ Agents do not give the same answer twice. Run the same version twice and the sco
 | **regression** | The drop is larger than chance explains | 1 |
 | **inconclusive** | Too little data, and how many trials would be enough | 3 |
 
+![Demo: the gate finds two broken cases, and passes the same version run twice](docs/demo.gif)
+
+## Use it in a pull request
+
+```yaml
+name: Agent
+on: pull_request
+permissions:
+  contents: read
+  pull-requests: write
+jobs:
+  gate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.13"}
+      - run: pip install -r requirements.txt   # whatever your agent needs
+      - uses: Skrutz-Z/agent-regression-gate@v0.2.0
+        with:
+          cases: cases.yaml
+          baseline: baseline.jsonl             # traces of the version you ship today
+          agent: my_module:my_agent
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+```
+
+The action comments the verdict and updates that comment on every push. A regression fails the job. Too little data gives a warning, or fails too with `fail-on-inconclusive: true`. All options are in [`action.yml`](action.yml).
+
+Pull requests from forks get no secrets and cannot comment, so they show the report in the job summary only. Do not switch to `pull_request_target` to get around that: it would run a stranger's code with your secrets.
+
 ## Results
 
 ### How often is each rule wrong?
@@ -65,10 +96,18 @@ The agent itself is weak: this very small model solves only 60 to 68% of the tri
 
 ## Quick start
 
+Try it without installing anything, using [uv](https://docs.astral.sh/uv/):
+
+```bash
+uvx --from git+https://github.com/Skrutz-Z/agent-regression-gate regression-gate simulate --quick
+```
+
+Or from a clone, with recorded runs of a real agent:
+
 ```bash
 git clone https://github.com/Skrutz-Z/agent-regression-gate.git
 cd agent-regression-gate
-pip install -e ".[dev]"
+pip install .
 
 regression-gate compare results/v1.jsonl results/v2.jsonl --cases examples/cases.yaml
 regression-gate simulate --quick

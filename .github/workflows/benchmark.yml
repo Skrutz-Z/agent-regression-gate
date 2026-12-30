@@ -1,0 +1,61 @@
+name: Framework benchmark
+
+on:
+  workflow_dispatch:
+    inputs:
+      trials:
+        description: Trials per case and run
+        default: "10"
+      model:
+        description: Ollama model
+        default: qwen2.5:1.5b-instruct
+
+permissions:
+  contents: read
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    strategy:
+      fail-fast: false
+      matrix:
+        framework: [langchain, openai-agents, pydantic-ai, smolagents]
+    env:
+      BENCH_MODEL: ${{ inputs.model }}
+      TRIALS: ${{ inputs.trials }}
+      PYDANTIC_AI_NO_BANNER: "1"
+      PYDANTIC_AI_NO_VERSION_CHECK: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -e . -r benchmarks/requirements.txt
+      - name: Start the model
+        run: |
+          curl -fsSL https://ollama.com/install.sh | sh
+          for _ in $(seq 30); do curl -sf localhost:11434/api/version && break; sleep 1; done
+          ollama pull "$BENCH_MODEL"
+      - run: python benchmarks/run.py ${{ matrix.framework }} --trials "$TRIALS" --out out
+      - uses: actions/upload-artifact@v4
+        with:
+          name: traces-${{ matrix.framework }}
+          path: out
+
+  report:
+    needs: run
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: traces-*
+          merge-multiple: true
+          path: out
+      - run: pip install -e .
+      - run: python benchmarks/report.py out >> "$GITHUB_STEP_SUMMARY"

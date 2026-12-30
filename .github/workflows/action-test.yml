@@ -1,0 +1,42 @@
+name: Action
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+  pull-requests: write
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: A real regression must fail
+        id: worse
+        continue-on-error: true
+        uses: ./
+        with:
+          cases: examples/cases.yaml
+          baseline: results/v1.jsonl
+          candidate: results/v2.jsonl
+      - name: Running a better agent must pass
+        id: better
+        uses: ./
+        with:
+          cases: examples/cases.yaml
+          baseline: results/v1.jsonl
+          agent: examples.scripted_agent:agent
+          comment: "false"
+      - name: Check the verdicts
+        env:
+          WORSE: ${{ steps.worse.outputs.decision }} ${{ steps.worse.outcome }}
+          BETTER: ${{ steps.better.outputs.decision }} ${{ steps.better.outcome }}
+        run: |
+          test "$WORSE" = "regression failure"
+          test "$BETTER" = "pass success"
