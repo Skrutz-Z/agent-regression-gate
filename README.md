@@ -32,7 +32,7 @@ jobs:
       - uses: actions/setup-python@v5
         with: {python-version: "3.13"}
       - run: pip install -r requirements.txt   # whatever your agent needs
-      - uses: Skrutz-Z/agent-regression-gate@v0.2.0
+      - uses: Skrutz-Z/agent-regression-gate@main  # or pin a release
         with:
           cases: cases.yaml
           baseline: baseline.jsonl             # traces of the version you ship today
